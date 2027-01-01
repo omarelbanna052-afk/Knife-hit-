@@ -1,0 +1,52 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#140d24;color:#fff;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+[hidden]{display:none!important}
+#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+
+#hud{position:fixed;inset:0;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(12px + env(safe-area-inset-top)) 16px 0;max-width:520px;margin:auto}
+.box{min-width:76px;text-align:center}
+.box b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:30px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.box small{opacity:.6;font-size:12px}
+.mid{flex:1;text-align:center}
+#stageName{font-weight:800;font-size:18px;margin-bottom:8px;text-shadow:0 2px 6px #000}
+#stageName.boss{color:#ff5a5a;font-size:21px}
+#dots{display:flex;gap:9px;justify-content:center;align-items:center;direction:ltr}
+#dots i{width:11px;height:11px;border-radius:50%;background:#ffffff33}
+#dots i.on{background:#ffc63d;box-shadow:0 0 10px #ffc63d}
+#dots i.b{width:17px;height:17px;border:2px solid #ff5a5a}
+#dots i.b.on{background:#ff5a5a;box-shadow:0 0 12px #ff5a5a}
+#ammo{position:absolute;left:14px;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column-reverse;gap:4px}
+#ammo i{width:22px;height:9px;border-radius:3px 9px 9px 3px;transform:rotate(-45deg);background:linear-gradient(#fff,#aab4c8);margin-block:2px}
+#ammo i.used{background:#ffffff22}
+#pauseBtn{position:absolute;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));pointer-events:auto;font-size:13px}
+
+.orange{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd27a,#ff8a00 55%,#c75400);vertical-align:middle;margin-inline-end:4px}
+
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:24px 16px;overflow-y:auto;background:radial-gradient(circle at 50% 35%,rgba(70,40,110,.55),rgba(10,6,20,.92));touch-action:pan-y}
+h1{font-size:clamp(36px,11vw,58px);font-weight:900;background:linear-gradient(#fff3c4,#ffb02e 55%,#d96a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #5a2600);line-height:1.35;text-align:center}
+h2{font-size:34px;font-weight:900;color:#ffc63d;text-shadow:0 3px 0 #5a2600}
+.tag{opacity:.7}
+#preview{width:min(160px,22vh);height:auto;flex-shrink:0}
+.btn{font:inherit;font-weight:800;color:#fff;border:0;border-radius:18px;padding:12px 24px;min-width:230px;cursor:pointer;font-size:18px;flex-shrink:0}
+.btn:active{transform:translateY(3px)}
+.big{background:linear-gradient(#ffb52e,#f0750f);box-shadow:0 5px 0 #a34700;font-size:22px}
+.alt{background:linear-gradient(#5b4a8a,#3d2f66);box-shadow:0 5px 0 #231943}
+.btn:disabled{filter:grayscale(1);opacity:.5}
+.round{font:inherit;width:48px;height:48px;border-radius:50%;border:2px solid #ffffff33;background:#00000055;color:#fff;cursor:pointer;font-weight:700}
+.lang,.sound{position:absolute;top:calc(14px + env(safe-area-inset-top))}
+.lang{inset-inline-start:16px}.sound{inset-inline-end:16px;font-size:20px}
+.stats{opacity:.85;text-align:center}
+.final{font-size:84px;font-weight:900;line-height:1}
+
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(420px,100%)}
+.card{font:inherit;color:#fff;background:#ffffff0f;border:2px solid #ffffff1c;border-radius:16px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px}
+.card canvas{width:100%;height:110px;object-fit:contain}
+.card.sel{border-color:#ffc63d;background:#ffc63d22;box-shadow:0 0 14px #ffc63d66}
+.card.locked canvas{filter:brightness(.7) saturate(.45)}
+.card em{font-style:normal;font-size:12px;color:#ffc63d;display:flex;align-items:center}
+.card em .orange{width:13px;height:13px}
+
+#banner{position:fixed;top:58%;left:0;right:0;text-align:center;font-size:40px;font-weight:900;color:#ff5a5a;text-shadow:0 4px 0 #3a0000,0 0 30px #ff2a2a;pointer-events:none;opacity:0;transform:scale(.6);transition:.25s}
+#banner.show{opacity:1;transform:scale(1)}
+#banner.good{color:#ffc63d;text-shadow:0 4px 0 #5a2600,0 0 30px #ffb300}
